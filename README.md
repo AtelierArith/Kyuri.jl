@@ -8,21 +8,27 @@ Extending the software methodology used in [Kyulacs.jl](https://github.com/Ateli
 
 # How to use
 
-## Install quri-parts
+## Install and test
 
-```console
-$ pip3 install quri-parts
-```
+The generated wrappers target QURI Parts 0.4.1. Use Python 3.11 and build
+PyCall with the same interpreter that installed the Python dependencies.
+The following commands use a separate Julia depot to keep other PyCall
+projects on their existing interpreter.
 
-## Call quri-parts from Julia
-
-```console
+```sh
 git clone https://github.com/AtelierArith/Kyuri.jl.git
 cd Kyuri.jl
-julia --project=@. -e 'using Pkg; Pkg.instantiate()'
-julia -q --project=@.
-julia> using Kyuri.core.operator
-julia> label = pauli_label("X0 Y2 Z4")
+python3.11 -m venv ../kyuri-env
+export PYTHON="$PWD/../kyuri-env/bin/python"
+export JULIA_DEPOT_PATH="$PWD/../kyuri-depot:"
+"$PYTHON" -m pip install -r requirements.txt
+julia --project -e 'using Pkg; Pkg.instantiate(); Pkg.build("PyCall"); Pkg.test()'
+julia -q --project
+```
+
+```julia
+using Kyuri.core.operator
+label = pauli_label("X0 Y2 Z4")
 ```
 
 ## How do we generate files located under `src/quri_parts`?

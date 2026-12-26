@@ -1,0 +1,8 @@
+# Match the Python API used to generate src/quri_parts.
+quri-parts-core==0.4.1
+quri-parts-circuit==0.4.1
+numpy==1.26.4
+scipy==1.13.1
+cvxpy==1.5.4
+numba==0.61.2
+scs==3.2.8
