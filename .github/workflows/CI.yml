@@ -20,6 +20,7 @@ jobs:
         version:
           - '1.8'
           - '1'
+          - 'lts'
           - 'nightly'
         os:
           - ubuntu-latest
